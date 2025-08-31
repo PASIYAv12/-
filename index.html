@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Venerable Thero</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: #000; /* Pure Black */
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Golden aura glow around center */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,215,0,0.4), transparent 70%);
+      filter: blur(60px);
+      z-index: 0;
+    }
+
+    .container {
+      text-align: center;
+      color: #fff;
+      z-index: 10;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #ffd700;
+      text-shadow: 0 0 15px #ffd700, 0 0 30px #ffec8b, 0 0 60px #ffd700;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff176, 0 0 25px #ffd700; }
+      to { text-shadow: 0 0 40px #fffacd, 0 0 80px #ffd700; }
+    }
+
+    p {
+      margin-top: 20px;
+      font-size: 1.4rem;
+      color: #fff8dc;
+      text-shadow: 0 0 10px #ffd700;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ffd700, #ff8c00);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(255,215,0,0.8);
+      transition: 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 50px rgba(255,215,0,1);
+    }
+
+    /* Floating Lotus Petals */
+    .petal {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle at center, #ff69b4, #ff1493);
+      border-radius: 50% 50% 0 0;
+      opacity: 0.8;
+      animation: float 12s linear infinite;
+      transform: rotate(45deg);
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(90deg); opacity: 0; }
+    }
+
+    /* Golden sparkle particles */
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #ffd700;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🪷 Happy Birthday Venerable Thero 🪷</h1>
+    <p>May your life shine with wisdom, compassion, and golden blessings ✨</p>
+    <button class="btn" onclick="alert('Blessings Sent 🙏')">Offer Blessings</button>
+  </div>
+
+  <!-- Floating Lotus Petals -->
+  <div class="petal" style="left:10%; animation-duration: 11s;"></div>
+  <div class="petal" style="left:25%; animation-duration: 13s;"></div>
+  <div class="petal" style="left:40%; animation-duration: 15s;"></div>
+  <div class="petal" style="left:60%; animation-duration: 12s;"></div>
+  <div class="petal" style="left:75%; animation-duration: 14s;"></div>
+  <div class="petal" style="left:90%; animation-duration: 16s;"></div>
+
+  <!-- Golden Sparkle Stars -->
+  <script>
+    for(let i=0; i<40; i++){
+      let star = document.createElement("div");
+      star.className = "star";
+      star.style.top = Math.random()*100 + "vh";
+      star.style.left = Math.random()*100 + "vw";
+      star.style.animationDuration = (2 + Math.random()*3) + "s";
+      document.body.appendChild(star);
+    }
+  </script>
+</body>
+</html>
